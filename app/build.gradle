@@ -1,0 +1,130 @@
+plugins {
+    id("com.android.application")
+ }
+ 
+    android {
+        namespace 'com.idlvpn.premium'
+        compileSdk = 33
+
+    packagingOptions {
+       jniLibs {
+            useLegacyPackaging = true
+            resources.excludes.add("META-INF/*")   
+           }
+       }
+
+    defaultConfig {
+        applicationId "com.idlvpn.premium"
+        minSdkVersion 21
+        targetSdkVersion 33
+        versionCode 4
+        versionName "1.1.4"
+        resConfigs "en"
+        setProperty("archivesBaseName", "IDL VPN $versionName($versionCode)")
+        vectorDrawables { 
+            useSupportLibrary = true
+        }
+   }
+   
+   splits {
+        abi{
+            enable true
+            reset()
+            include 'armeabi-v7a','arm64-v8a'
+            universalApk true
+        }
+    }
+    
+    signingConfigs {
+        release {
+            storeFile file("cloudyinjector.jks")
+            keyAlias 'cloudyinjector'
+            keyPassword 'cloudyinjector'
+            storePassword 'cloudyinjector'
+            v1SigningEnabled true
+            v2SigningEnabled true
+            enableV3Signing = true
+            enableV4Signing = true
+        }
+        debug {
+            storeFile file("cloudyinjector.jks")
+            keyAlias 'cloudyinjector'
+            keyPassword 'cloudyinjector'
+            storePassword 'cloudyinjector'
+            v1SigningEnabled true
+            v2SigningEnabled true
+            enableV3Signing = true
+            enableV4Signing = true
+        }
+    }
+    
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.release
+            ndk {
+                //noinspection ChromeOsAbiSupport
+                abiFilters 'arm64-v8a', 'armeabi-v7a'
+            }
+          }
+      
+        debug {
+            minifyEnabled false
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.debug
+            ndk {
+                //noinspection ChromeOsAbiSupport
+                abiFilters 'arm64-v8a', 'armeabi-v7a'
+            }
+          }
+        }
+   
+     compileOptions {
+	       	sourceCompatibility JavaVersion.VERSION_1_8
+               targetCompatibility JavaVersion.VERSION_1_8
+	}
+    
+    lintOptions {
+        disable "InvalidPackage"
+        disable "MissingTranslation"
+        disable "ExtraTranslation"
+        disable "DuplicateIds"
+        disable "NotSibling"
+        disable "DuplicateIncludedIds"
+        disable "Deprecated"
+        disable "GradlePluginVersion"
+        disable "DuplicatePlatformClasses"
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    //Layout UI
+	implementation ("androidx.preference:preference:1.2.1")
+    implementation ("androidx.constraintlayout:constraintlayout:2.1.4")
+    implementation ("androidx.cardview:cardview:1.0.0")
+    implementation ("androidx.appcompat:appcompat:1.6.1")
+    implementation ("com.google.android.material:material:1.9.0")
+    implementation ("androidx.preference:preference:1.2.1")
+    implementation ("androidx.recyclerview:recyclerview:1.0.0")
+    implementation ("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
+    implementation ("com.pnikosis:materialish-progress:1.0")
+    implementation ("com.airbnb.android:lottie:5.2.0")
+    implementation ("com.facebook.rebound:rebound:0.3.8")
+    implementation files('libs/libv2ray.aar')
+    
+    //Security
+    implementation ("net.i2p.crypto:eddsa:0.3.0")
+    implementation ("org.connectbot.jbcrypt:jbcrypt:1.0.0")
+    implementation ("com.github.kimchangyoun:rootbeerFresh:0.0.10")
+    
+    //Conscrypt
+    implementation ("org.conscrypt:conscrypt-android:2.5.2")
+    
+    //Other Libs
+    implementation fileTree(dir: 'libs', include: ['*.jar', '*.aar'])
+}
+

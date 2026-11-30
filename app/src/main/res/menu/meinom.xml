@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/notif"
+        android:icon="@drawable/ic_bell_ring"
+        android:title="Notification" />
+
+    <item
+        android:id="@+id/item1"
+        android:icon="@drawable/ic_update"
+        android:title="Update Config" />
+
+    <item
+        android:id="@+id/cfg1"
+        android:icon="@drawable/ic_list"
+        android:title="Load List Config" />
+
+    <item
+        android:id="@+id/miCustDNS"
+        android:title="DNS Resolver"
+        android:icon="@drawable/ic_dns" />
+
+    <item
+        android:id="@+id/UDPGWku"
+        android:title="UDP Gateway"
+        android:icon="@drawable/ic_give_way" />
+
+    <item
+        android:id="@+id/UrlPinger"
+        android:title="Ping URL"
+        android:icon="@drawable/ic_artstation" />
+
+    <item
+        android:id="@+id/hotspot"
+        android:icon="@drawable/ic_wifi"
+        android:title="Hotspot No Root" />
+
+    <item
+        android:id="@+id/menuTheme"
+        android:icon="@drawable/ic_theme_palette"
+        android:title="App Theme" />
+
+    <item
+        android:id="@+id/Restore"
+        android:icon="@drawable/ic_delete"
+        android:title="Restore Default" />
+
+    <item
+        android:id="@+id/miExit"
+        android:icon="@drawable/ic_exit_to_app"
+        android:title="@string/exit" />
+
+</menu>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="60dp"
+    android:padding="5dp">
+
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="left|center"
+        android:padding="5dp"
+        android:id="@+id/serverListLayout"
+        android:layout_margin="2dp">
+
+        <ImageView
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:id="@+id/itemImage"
+            app:tint="@color/white"
+            android:background="@drawable/ic_launcherr" />
+
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:layout_marginLeft="10dp">
+
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="left|center">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Text"
+                    android:id="@+id/itemName"
+                    android:textColor="#ffffff"
+                    android:textSize="16sp"
+                    android:textStyle="normal"
+                    android:gravity="left|center" />
+
+                <TextView
+                    android:textSize="10.0sp"
+                    android:textStyle="bold"
+                    android:textColor="#ffff00"
+                    android:id="@+id/tvCountry"
+                    android:visibility="visible"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Powered by IDL VPN"
+                    android:gravity="center"
+                    android:typeface="serif" />
+
+                <TextView
+                    android:layout_height="wrap_content"
+                    android:layout_width="wrap_content"
+                    android:text="Text"
+                    android:id="@+id/tvInfo"
+                    android:visibility="gone" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="5.0dp"
+        android:layout_height="35dp"
+        android:gravity="center"
+        android:id="@+id/serverListLayout">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="SELECT SERVER"
+            android:textSize="16sp"
+            android:textColor="#ffffff" />
+
+    </LinearLayout>
+
+</LinearLayout>

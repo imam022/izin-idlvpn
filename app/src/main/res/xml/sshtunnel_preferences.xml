@@ -1,0 +1,68 @@
+<androidx.preference.PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+
+    <androidx.preference.PreferenceCategory
+        android:title="SSH Tunnel">
+
+        <com.idlvpn.premium.view.SummaryEditTextPreference
+            android:key="sshServer"
+            android:title="@string/ssh_server"
+            android:summary="@string/no_value"
+            android:dialogMessage=""
+            android:singleLine="true" />
+
+        <com.idlvpn.premium.view.SummaryEditTextPreference
+            android:maxLength="5"
+            android:key="sshPort"
+            android:title="@string/ssh_port"
+            android:summary="@string/no_value"
+            android:singleLine="true" />
+
+    </androidx.preference.PreferenceCategory>
+
+
+    <androidx.preference.PreferenceCategory>
+
+        <com.idlvpn.premium.view.SummaryEditTextPreference
+            android:key="sshServer"
+            android:title=""
+            android:summary="@string/no_value"
+            android:dialogMessage=""
+            android:singleLine="true"
+        />
+
+        <com.idlvpn.premium.view.SummaryEditTextPreference
+            android:key="sshUser"
+            android:title=""
+            android:summary="@string/no_value"
+            android:dialogMessage=""
+            android:singleLine="true"
+        />
+
+        <com.idlvpn.premium.view.PasswordEditTextPreference
+            android:key="sshPass"
+            android:title=""
+            android:summary="@string/no_value"
+            android:dialogMessage=""
+            android:singleLine="true"
+        />
+
+    </androidx.preference.PreferenceCategory>
+
+
+    <androidx.preference.PreferenceCategory
+        android:title="@string/category_forward_port">
+
+        <com.idlvpn.premium.view.SummaryEditTextPreference
+            android:maxLength="5"
+            android:key="sshPortaLocal"
+            android:title="@string/ssh_porta_local"
+            android:summary="1080"
+            android:defaultValue="1080"
+            android:singleLine="true" />
+
+    </androidx.preference.PreferenceCategory>
+
+
+</androidx.preference.PreferenceScreen>

@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <include layout="@layout/activity_home" />
+
+    <RelativeLayout
+        android:visibility="gone"
+        android:layout_height="fill_parent"
+        android:layout_width="fill_parent">
+
+        <LinearLayout
+            android:id="@+id/activity_mainLinearLayout"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            android:layout_width="fill_parent"
+            android:layout_height="fill_parent"
+            android:orientation="vertical"
+            android:padding="10dp">
+
+            <LinearLayout
+                android:orientation="vertical"
+                android:padding="10.0dip"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10.0dip"
+                android:background="@drawable/button_blue">
+
+                <Button
+                    android:id="@+id/activity_starterButtonMain"
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Connect"
+                    style="?android:attr/buttonStyleSmall"
+                    android:textColor="#FFFFFF" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:layout_alignParentLeft="true"
+                android:layout_alignParentStart="true"
+                android:padding="10dp"
+                android:layout_marginRight="5dp"
+                android:layout_marginLeft="5dp"
+                android:layout_marginTop="5dp"
+                android:visibility="gone">
+
+                <RelativeLayout
+                    android:orientation="vertical"
+                    android:padding="0.0dip"
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_height="45dp"
+                        android:gravity="center"
+                        android:orientation="horizontal"
+                        android:layout_width="fill_parent"
+                        android:layout_weight="1.0"
+                        android:layout_marginBottom="10dp">
+
+                        <LinearLayout
+                            android:layout_height="150dp"
+                            android:layout_width="match_parent"
+                            android:orientation="horizontal">
+
+                            <LinearLayout
+                                android:gravity="center"
+                                android:orientation="horizontal"
+                                android:layout_width="fill_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:visibility="gone">
+
+                                <EditText
+                                    android:layout_width="wrap_content"
+                                    android:inputType="number"
+                                    android:layout_height="wrap_content"
+                                    android:ems="3"
+                                    android:hint="Time"
+                                    android:id="@+id/ren" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="00:00"
+                                    android:textAppearance="?android:attr/textAppearanceSmall"
+                                    android:layout_margin="8dp"
+                                    android:id="@+id/text_view_countdown"
+                                    android:layout_marginTop="12dp" />
+
+                                <Button
+                                    android:layout_width="60dp"
+                                    android:layout_height="36dp"
+                                    android:text="Start"
+                                    android:id="@+id/button_start_pause"
+                                    android:background="@drawable/button_blue"
+                                    android:visibility="gone" />
+
+                                <Button
+                                    android:layout_width="50dp"
+                                    android:layout_height="36dp"
+                                    android:text="set"
+                                    android:id="@+id/button_set"
+                                    android:background="@drawable/button_blue"
+                                    android:layout_marginRight="3dp"
+                                    android:layout_marginLeft="10dp" />
+
+                                <Button
+                                    android:layout_width="60dp"
+                                    android:layout_height="36dp"
+                                    android:text="reset"
+                                    android:id="@+id/button_reset"
+                                    android:background="@drawable/button_red"
+                                    android:layout_marginLeft="10dp"
+                                    android:visibility="gone" />
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </RelativeLayout>
+
+                <LinearLayout
+                    android:id="@+id/activity_mainInputPasswordLayout"
+                    android:layout_height="wrap_content"
+                    android:layout_width="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:paddingTop="11dp"
+                    android:paddingLeft="20dp"
+                    android:paddingRight="20dp"
+                    android:paddingBottom="5dp"
+                    android:layout_gravity="center">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        style="Password">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/activity_mainInputPasswordUserEdit"
+                            android:layout_height="wrap_content"
+                            android:layout_width="match_parent"
+                            android:ems="20"
+                            android:singleLine="true"
+                            android:drawableStart="@drawable/ic_account"
+                        />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <RelativeLayout
+                        android:layout_height="wrap_content"
+                        android:layout_width="match_parent"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginLeft="4dp"
+                        android:layout_marginRight="4dp"
+                        android:layout_marginBottom="4dp"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/fragment_userpassTextInputLayout"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            style="Password">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/activity_mainInputPasswordPassEdit"
+                                android:drawableStart="@drawable/ic_lock"
+                                android:ems="20"
+                                android:singleLine="true"
+                                android:inputType="textPassword"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:hint="f" />
+
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <LinearLayout
+                            android:layout_height="wrap_content"
+                            android:layout_width="wrap_content"
+                            android:orientation="vertical"
+                            android:layout_alignEnd="@id/fragment_userpassTextInputLayout">
+
+                            <ImageButton
+                                android:id="@+id/activity_mainInputShowPassImageButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="right" />
+
+                        </LinearLayout>
+
+                    </RelativeLayout>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/activity_mainInputPayloadLinearLayout"
+                android:layout_height="wrap_content"
+                android:layout_width="match_parent"
+                android:orientation="vertical"
+                android:layout_marginTop="3dp"
+                android:visibility="gone"
+                android:padding="10dp">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/activity_mainInputPayloadEditText"
+                        android:inputType="textMultiLine|textLongMessage"
+                        android:layout_width="fill_parent"
+                        android:layout_height="wrap_content"
+                        android:ems="20"
+                        android:visibility="gone"
+                        android:hint="@string/payload" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/activity_mainMetodoConexaoLayout"
+                android:layout_height="wrap_content"
+                android:layout_width="match_parent"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="10dp"
+                android:visibility="gone"
+                android:layout_marginTop="3dp"
+                android:layout_marginLeft="5dp"
+                android:layout_marginRight="5dp">
+
+                <TextView
+                    android:id="@+id/activity_mainMetodoConexaoText"
+                    android:layout_height="wrap_content"
+                    android:layout_width="wrap_content"
+                    android:text="@string/method_connection"
+                    android:gravity="center"
+                    android:textStyle="bold" />
+
+                <RadioGroup
+                    android:id="@+id/activity_mainMetodoConexaoRadio"
+                    android:layout_height="wrap_content"
+                    android:layout_width="match_parent"
+                    android:orientation="horizontal"
+                    android:breakStrategy="balanced"
+                    android:gravity="center"
+                    android:visibility="gone"
+                    style="Password"
+                    android:layout_marginLeft="5dp"
+                    android:layout_marginRight="5dp">
+
+                    <androidx.appcompat.widget.AppCompatRadioButton
+                        android:id="@+id/activity_mainSSHDirectRadioButton"
+                        android:layout_height="wrap_content"
+                        android:layout_width="wrap_content"
+                        android:hint="SSH DIRECT"
+                        android:padding="5dp"
+                        style="Password" />
+
+                    <androidx.appcompat.widget.AppCompatRadioButton
+                        android:id="@+id/activity_mainSSHProxyRadioButton"
+                        android:layout_height="wrap_content"
+                        android:layout_width="wrap_content"
+                        android:hint="SSH + PROXY" />
+
+                </RadioGroup>
+
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/activity_mainCustomPayloadSwitch"
+                    android:layout_height="wrap_content"
+                    android:layout_width="wrap_content"
+                    android:hint="Custom Payload"
+                    android:visibility="gone"
+                    android:layout_gravity="right" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/activity_mainInputProxyLayout"
+                android:layout_height="wrap_content"
+                android:layout_width="match_parent"
+                android:orientation="horizontal"
+                android:padding="5dp"
+                android:layout_marginTop="3dp"
+                android:visibility="gone"
+                android:gravity="center_horizontal">
+
+                <LinearLayout
+                    android:layout_height="wrap_content"
+                    android:layout_width="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingRight="10dp"
+                    android:paddingLeft="10dp"
+                    android:visibility="gone"
+                    android:layout_gravity="start">
+
+                    <TextView
+                        android:layout_height="wrap_content"
+                        android:layout_width="wrap_content"
+                        android:text="@string/proxy_remote"
+                        android:visibility="gone"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/activity_mainProxyText"
+                        android:layout_height="wrap_content"
+                        android:layout_width="wrap_content"
+                        android:visibility="gone"
+                        android:text="@string/no_value" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_height="match_parent"
+                    android:layout_width="fill_parent"
+                    android:orientation="vertical"
+                    android:layout_gravity="right">
+
+                    <ImageView
+                        android:layout_height="match_parent"
+                        android:layout_width="30dp"
+                        android:layout_gravity="end" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:id="@+id/activity_mainMensagemConfigLinearLayout"
+                android:layout_height="wrap_content"
+                android:layout_width="match_parent"
+                android:orientation="vertical"
+                android:layout_margin="5dp"
+                android:padding="10dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/activity_mainMensagemConfigTextView"
+                    android:layout_height="wrap_content"
+                    android:layout_width="wrap_content"
+                    android:autoLink="web" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+
+    </RelativeLayout>
+</FrameLayout>

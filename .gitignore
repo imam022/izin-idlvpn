@@ -1,0 +1,5 @@
+build/
+app/build/
+.gradle/
+*.bak
+app/src_backup/

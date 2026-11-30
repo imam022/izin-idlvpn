@@ -1,0 +1,111 @@
+<androidx.preference.PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:key="screenMain">
+
+    <androidx.preference.PreferenceCategory
+        app:iconSpaceReserved="false"
+        android:title="Tools">
+
+
+        <androidx.preference.SwitchPreferenceCompat
+            app:iconSpaceReserved="false"
+            android:title="Network Speed Display"
+            android:key="speed_meter"
+            android:summary="Display current network speed and data usage in the notification"
+            android:defaultValue="true" />
+
+        <androidx.preference.SwitchPreferenceCompat
+            app:iconSpaceReserved="false"
+            android:title="Data Compression"
+            android:key="data_compression"
+            android:summary="Compresses and speed up data transfer for files/data that can be compressed. NOT recommended for low memory device"
+            android:defaultValue="true" />
+
+        <androidx.preference.SwitchPreferenceCompat
+            app:iconSpaceReserved="false"
+            android:key="wakelock"
+            android:summary="Activate only if the application is stopping working on its own, as happens when locking the screen on some devices."
+            android:title="CPU Wakelock" />
+
+    </androidx.preference.PreferenceCategory>
+
+    <androidx.preference.PreferenceCategory
+        app:iconSpaceReserved="false"
+        android:title="Ping Utility">
+
+        <androidx.preference.CheckBoxPreference
+            app:iconSpaceReserved="false"
+            android:key="auto_ping"
+            android:summary="Pinger with url for keep-alive connection, used for stabilizing and prevent your connection from sleep."
+            android:title="Auto Ping" />
+
+        <com.idlvpn.premium.view.SummaryEditTextPreference
+            app:iconSpaceReserved="false"
+            android:dependency="auto_ping"
+            android:key="ping_server"
+            android:title="Ping Server"
+            android:summary="Set ping server"
+            android:defaultValue="clients3.google.com" />
+    </androidx.preference.PreferenceCategory>
+
+    <com.idlvpn.premium.view.SummaryEditTextPreference
+        app:iconSpaceReserved="false"
+        android:key="pingerSSH"
+        android:title="@string/title_ping_time"
+        android:maxLength="3"
+        android:summary="@string/no_value"
+        android:singleLine="true" />
+
+    <androidx.preference.CheckBoxPreference
+        app:iconSpaceReserved="false"
+        android:key="udpForward"
+        android:summary="@string/summary_forward_udp"
+        android:title="@string/title_forward_udp" />
+
+    <com.idlvpn.premium.view.SummaryEditTextPreference
+        app:iconSpaceReserved="false"
+        android:key="udpResolver"
+        android:title="@string/title_resolver_udp"
+        android:summary="@string/summary_resolver_udp"
+        android:dialogMessage=""
+        android:singleLine="true" />
+
+
+    <androidx.preference.CheckBoxPreference
+        app:iconSpaceReserved="false"
+        android:key="dnsForward"
+        android:summary="@string/summary_forward_dns"
+        android:title="@string/title_forward_dns" />
+
+    <com.idlvpn.premium.view.SummaryEditTextPreference
+        app:iconSpaceReserved="false"
+        android:key="dnsResolver"
+        android:title="Primary DNS"
+        android:summary="8.8.8.8"
+        android:dialogMessage="Enter the Primary DNS"
+        android:singleLine="true"
+        android:dialogLayout="@layout/pref_dialog_edittext_fix" />
+
+    <com.idlvpn.premium.view.SummaryEditTextPreference
+        app:iconSpaceReserved="false"
+        android:key="dnsResolver2"
+        android:title="Secondary DNS"
+        android:summary="8.8.4.4"
+        android:dialogMessage="Enter the Secondary DNS"
+        android:singleLine="true"
+        android:dialogLayout="@layout/pref_dialog_edittext_fix" />
+
+    <androidx.preference.CheckBoxPreference
+        app:iconSpaceReserved="false"
+        android:key="autoClearLogs"
+        android:summary="@string/summary_auto_clear_log"
+        android:title="@string/title_auto_clear_log" />
+
+    <androidx.preference.CheckBoxPreference
+        app:iconSpaceReserved="false"
+        android:key="hideLog"
+        android:summary="@string/summary_hide_log"
+        android:title="@string/title_hide_log" />
+
+</androidx.preference.PreferenceScreen>

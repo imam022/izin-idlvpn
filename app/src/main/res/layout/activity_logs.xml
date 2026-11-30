@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_height="match_parent"
+    android:layout_width="match_parent"
+    android:paddingEnd="15dp"
+    android:orientation="vertical"
+    android:paddingBottom="10dp"
+    android:paddingStart="15dp"
+    android:paddingTop="10dp">
+
+    <!-- Baris Judul & Tombol Aksi -->
+    <LinearLayout
+        android:layout_height="wrap_content"
+        android:layout_width="match_parent"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_height="wrap_content"
+            android:layout_width="0dp"
+            android:textSize="20sp"
+            android:layout_weight="1"
+            android:text="LOG"
+            android:textStyle="bold"/>
+
+        <Button
+            android:layout_height="30dp"
+            android:layout_width="30dp"
+            android:background="@drawable/ic_delete"
+            android:id="@+id/clearLog"/>
+
+        <Button
+            android:layout_height="30dp"
+            android:layout_width="30dp"
+            android:background="@drawable/ic_tutup"
+            android:textSize="17sp"
+            android:id="@+id/exitlog"
+            android:layout_gravity="right"
+            tools:ignore="RtlHardcoded" />
+
+    </LinearLayout>
+
+    <!-- 1. Header IP Lokal Permanen (Sticky Header) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="8dp"
+        android:paddingStart="2dp"
+        android:paddingEnd="2dp">
+
+        <TextView
+            android:id="@+id/tvStickyIp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="IP Local: Menghubungkan..."
+            android:textColor="#00E676"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Garis Pembatas -->
+    <View
+        android:layout_marginTop="6dp"
+        android:layout_height="2dp"
+        android:layout_width="match_parent"
+        android:background="?android:dividerVertical"/>
+
+    <!-- Daftar List Log (Bisa Dihapus Kapan Saja) -->
+    <LinearLayout
+        android:layout_height="wrap_content"
+        android:layout_width="match_parent"
+        android:layout_marginTop="10dp"
+        android:orientation="vertical">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerLog"
+            android:gravity="start"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content" />
+
+    </LinearLayout>
+
+</LinearLayout>

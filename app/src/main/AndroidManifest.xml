@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- - Permissions -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.GET_TASKS" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- - Permissions -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.POWER_SERVICE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+        
+
+    <application
+        android:name="com.idlvpn.premium.MainApp"
+        android:allowBackup="true"
+        android:enableOnBackInvokedCallback="true"
+        android:icon="@drawable/idl_launcher"
+        tools:replace="android:icon"
+        android:hardwareAccelerated="true"
+        android:label="@string/app_name"
+        android:theme="@style/AppTheme"
+        android:usesCleartextTraffic="true"
+        android:resizeableActivity="true"
+        android:requestLegacyExternalStorage="true">
+
+        <service android:name="com.idlvpn.tunnel.tunnel.NetSpeedNotification" />
+        
+        <!-- V2Ray Daemon Service (Berjalan di satu proses bersama aplikasi agar status memori sinkron) -->
+        <service
+            android:name="com.idlvpn.premium.v2ray.V2RayProxyService"
+            android:exported="false" />
+
+        <activity
+            android:name="com.idlvpn.tunnel.util.DummyActivity"
+            android:allowTaskReparenting="true"
+            android:alwaysRetainTaskState="false"
+            android:clearTaskOnLaunch="true"
+            android:enabled="true"
+            android:excludeFromRecents="true"
+            android:finishOnTaskLaunch="true"
+            android:noHistory="true"
+            android:stateNotNeeded="true"
+            android:theme="@android:style/Theme.Translucent" />
+
+        <activity
+            android:name="com.idlvpn.premium.MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:theme="@style/AppTheme.Launcher">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- 1. Buka file .idl dari File Manager (jalur memiliki akhiran .idl) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="file" />
+                <data android:scheme="content" />
+                <data android:host="*" />
+                <data android:pathPattern=".*\\.idl" />
+                <data android:pathPattern=".*\\..*\\.idl" />
+                <data android:pathPattern=".*\\..*\\..*\\.idl" />
+                <data android:pathPattern=".*\\..*\\..*\\..*\\.idl" />
+            </intent-filter>
+
+            <!-- 2. Buka dokumen .idl dari WhatsApp / Telegram (content:// tanpa akhiran .idl di URI) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:mimeType="application/octet-stream" />
+                <data android:mimeType="application/x-idl" />
+                <data android:mimeType="text/plain" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+
+        </activity>
+
+        <activity
+            android:label="IDL Logcat"
+            android:name="com.idlvpn.tunnel.ExceptionActivity" />
+
+        <activity
+            android:name="com.idlvpn.premium.activities.ConfigGeralActivity"
+            android:parentActivityName=".MainActivity"
+            android:label="@string/settings" />
+
+        <receiver
+            android:name="com.idlvpn.tunnel.MainReceiver"
+            android:enabled="true"
+            android:exported="false">
+
+            <intent-filter>
+
+                <action android:name=".MainReceiver.ACTION_SERVICE_STOP" />
+
+                <action android:name=".MainReceiver.ACTION_SERVICE_RESTART" />
+
+            </intent-filter>
+
+        </receiver>
+
+        <service
+            android:label="IDL VPN Premium"
+            android:name="com.idlvpn.tunnel.tunnel.vpn.TunnelVpnService"
+            android:exported="false"
+            android:enabled="true"
+            android:permission="android.permission.BIND_VPN_SERVICE">
+
+            <intent-filter>
+
+                <action android:name="android.net.VpnService" />
+
+            </intent-filter>
+
+        </service>
+
+        <service
+            android:label="IDL Service"
+            android:name="com.idlvpn.tunnel.MainService"
+            android:stopWithTask="false"
+            android:exported="false" />
+
+        <service android:name="me.dawson.proxyserver.ui.ProxyService" />
+
+        <activity
+            android:name="me.dawson.proxyserver.ui.ProxySettings"
+            android:parentActivityName="com.idlvpn.premium.MainActivity"
+            android:label="@string/app_name" />
+
+        <uses-library
+            android:name="org.apache.http.legacy"
+            android:required="false" />
+            
+        <!-- Quick Settings Tile Service -->
+        <service
+            android:name="com.idlvpn.premium.QuickTileService"
+            android:icon="@drawable/ic_shield_connected"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+        
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/provider_paths" />
+        </provider>
+        
+    </application>
+
+</manifest>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+
+    <color name="color_F45B69">#004AAE</color>
+    <color name="color_EBEBEB">#EBEBEB</color>
+    <color name="color_4062BB">#004AAE</color>
+    <color name="color_59C3C3">#004AAE</color>
+    <color name="colorAccent2">#004AAE</color>
+    
+    <color name="iniciar2">#FFFFFF</color>
+    <color name="gray_light">#DEDEDE</color>
+    <color name="blue">#004AAE</color>
+    <color name="blue_light">#808080</color>
+    <color name="gray">#808080</color>
+    <color name="black_light">#004AAE</color>
+    <color name="black">#000000</color>
+    <color name="white">#ffffff</color>
+    <color name="red">#FFE70000</color>
+    <color name="yellow">#EEFD00</color>
+    <color name="green">#04D000</color>
+    <color name="tab_bg">#FFFFFF</color>
+    <color name="tab_text">#000000</color>
+    <color name="toolbar_bg">#004AAE</color>
+    <color name="menu">#FFFFFF</color>
+    <color name="statusbarra">#F0FFFF</color>
+    <color name="colorPrimary">#004AAE</color>
+    <color name="colorPrimaryDark">#004AAE</color>
+    <color name="colorSecondary">#004AAE</color>
+    <color name="colorAccent">#ffffff</color>
+    <color name="JohnAlvinJa">#FFFFFF</color>
+    <color name="bg">#004AAE</color>
+    <color name="JohnAlvin">#FFFFFF</color>
+    <color name="textColorPrimary">#FFFFFF</color>
+    <color name="textColorSecondary">#FFFFFF</color>
+    <color name="colorTextEnabled">#FFE70000</color>
+    <color name="colorTextDisabled">#FFFFFF</color>
+    <color name="colorOpposite">#000000</color>
+    <color name="trans">#00FFFFFF</color>
+    <color name="submenu">#000000</color>
+    <color name="colorText">#000000</color>
+    <color name="colorPrimaryBackground">#F0FFFF</color>
+    <color name="colorSecondaryBackground">#F0FFFF</color>
+
+
+    <color name="float_transparent">#00000000</color>
+    <color name="sweet_dialog_bg_color">#FFFFFF</color>
+    <color name="button_text_color">#FFFFFF</color>
+    <color name="gray_btn_bg_color">#D0D0D0</color>
+    <color name="gray_btn_bg_pressed_color">#B6B6B6</color>
+    <color name="blue_btn_bg_color">#AEDEF4</color>
+    <color name="blue_btn_bg_pressed_color">#96BFD2</color>
+    <color name="red_btn_bg_color">#DD6B55</color>
+    <color name="red_btn_bg_pressed_color">#CD5B55</color>
+    <color name="error_stroke_color">#F27474</color>
+    <color name="success_stroke_color">#A5DC86</color>
+    <color name="trans_success_stroke_color">#33A5DC86</color>
+    <color name="warning_stroke_color">#F8BB86</color>
+    <color name="text_color">#575757</color>
+    <color name="material_blue_grey_80">#ff37474f</color>
+    <color name="material_blue_grey_90">#ff263238</color>
+    <color name="material_blue_grey_95">#ff21272b</color>
+    <color name="material_deep_teal_20">#ff80cbc4</color>
+    <color name="material_deep_teal_50">#ff009688</color>
+</resources>
