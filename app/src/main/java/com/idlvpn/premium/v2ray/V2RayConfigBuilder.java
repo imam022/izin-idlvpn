@@ -112,7 +112,17 @@ public class V2RayConfigBuilder {
 
             JSONObject outSettings = new JSONObject();
 
-            if ("trojan".equalsIgnoreCase(acc.protocol)) {
+            if ("shadowsocks".equalsIgnoreCase(acc.protocol)) {
+                JSONArray servers = new JSONArray();
+                JSONObject serverNode = new JSONObject();
+                serverNode.put("address", targetAddress);
+                serverNode.put("port", targetPort);
+                serverNode.put("method", acc.method != null && !acc.method.isEmpty() ? acc.method : "aes-256-gcm");
+                serverNode.put("password", acc.uuid);
+                serverNode.put("level", 8);
+                servers.put(serverNode);
+                outSettings.put("servers", servers);
+            } else if ("trojan".equalsIgnoreCase(acc.protocol)) {
                 JSONArray servers = new JSONArray();
                 JSONObject serverNode = new JSONObject();
                 serverNode.put("address", targetAddress);
@@ -146,8 +156,17 @@ public class V2RayConfigBuilder {
             }
             out.put("settings", outSettings);
 
-            // 4. Stream Settings (WebSocket)
+            // 4. Stream Settings
             JSONObject stream = new JSONObject();
+            if ("shadowsocks".equalsIgnoreCase(acc.protocol)) {
+                stream.put("network", "tcp");
+                stream.put("security", "none");
+                out.put("streamSettings", stream);
+                out.put("tag", "proxy");
+                outbounds.put(out);
+                root.put("outbounds", outbounds);
+                return root.toString(2);
+            }
             stream.put("network", "ws");
 
             if (isConfigSSL) {

@@ -172,8 +172,10 @@ public class DNSTunnelThread extends Thread {
                         }
                     }
                 }
-                candidateResolvers.add("112.215.198.246:53");
                 candidateResolvers.add("1.1.1.1:53");
+                candidateResolvers.add("8.8.8.8:53");
+                candidateResolvers.add("9.9.9.9:53");
+                candidateResolvers.add("112.215.198.246:53");
             }
 
             filedns = CustomNativeLoader.loadNativeBinary(mContext, DNS_BIN, new File(mContext.getFilesDir(), DNS_BIN));
@@ -186,19 +188,11 @@ public class DNSTunnelThread extends Thread {
                 filedns.setReadable(true, false);
             } catch (Exception ignored) {}
 
-            // Prioritaskan mode yang diminta (default NULL agar langsung membuka sesi tanpa delay 15 detik)
+            // Prioritaskan mode Native Default (tanpa -type) persis seperti HTTP Custom
             List<String> candidateTypes = new ArrayList<>();
-            if (selectedType.equals("rx")
-                    || selectedType.equals("st")
-                    || selectedType.equals("ft")
-                    || selectedType.equals("vx")) {
-                candidateTypes.add("null");
-                candidateTypes.add("txt");
-                candidateTypes.add("auto");
-            } else {
+            candidateTypes.add("default_bin");
+            if (!selectedType.equals("null") && !selectedType.equals("default_bin")) {
                 candidateTypes.add(selectedType);
-                if (!selectedType.equals("null")) candidateTypes.add("null");
-                if (!selectedType.equals("txt")) candidateTypes.add("txt");
             }
 
             boolean connectedSession = false;
@@ -305,7 +299,7 @@ public class DNSTunnelThread extends Thread {
                     stdoutGobbler.start();
                     stderrGobbler.start();
 
-                    int probeWaitMs = (candidateResolvers.size() > 1 || candidateTypes.size() > 1) ? 2500 : 6000;
+                    int probeWaitMs = 5500;
                     long startWait = System.currentTimeMillis();
                     boolean sessionOpened = false;
                     while (System.currentTimeMillis() - startWait < probeWaitMs) {

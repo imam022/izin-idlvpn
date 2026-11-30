@@ -56,7 +56,10 @@ public class V2RayController {
             } catch (Exception ignored) {}
         }
 
-        String jsonConfig = V2RayConfigBuilder.build(acc, effectiveServerConfig, LOCAL_SOCKS_PORT);
+        boolean isHysteria2 = "hysteria2".equalsIgnoreCase(acc.protocol);
+        String jsonConfig = isHysteria2
+                ? Hysteria2Manager.buildConfigJson(acc, effectiveServerConfig, LOCAL_SOCKS_PORT)
+                : V2RayConfigBuilder.build(acc, effectiveServerConfig, LOCAL_SOCKS_PORT);
         if (jsonConfig == null) {
             return false;
         }
@@ -97,6 +100,7 @@ public class V2RayController {
         intent.putExtra(V2RayProxyService.EXTRA_CONFIG_JSON, jsonConfig);
         intent.putExtra(V2RayProxyService.EXTRA_TARGET_ADDR, targetAddress);
         intent.putExtra(V2RayProxyService.EXTRA_TARGET_PORT, targetPort);
+        intent.putExtra("EXTRA_IS_HYSTERIA2", isHysteria2);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             context.startForegroundService(intent);
@@ -122,9 +126,10 @@ public class V2RayController {
         intent.setAction(V2RayProxyService.ACTION_STOP);
         context.startService(intent);
         V2CoreManager.getInstance().stopCore();
+        Hysteria2Manager.stop();
     }
 
     public static boolean isRunning() {
-        return V2CoreManager.getInstance().isCoreRunning();
+        return V2CoreManager.getInstance().isCoreRunning() || Hysteria2Manager.isRunning();
     }
 }

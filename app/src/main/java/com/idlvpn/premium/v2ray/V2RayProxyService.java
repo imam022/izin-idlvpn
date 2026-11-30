@@ -37,7 +37,10 @@ public class V2RayProxyService extends Service {
 
             startForegroundNotification();
 
-            boolean running = V2CoreManager.getInstance().startCore(this, jsonConfig, targetAddr, targetPort);
+            boolean isHy2 = intent.getBooleanExtra("EXTRA_IS_HYSTERIA2", false);
+            boolean running = isHy2
+                    ? Hysteria2Manager.start(this, jsonConfig)
+                    : V2CoreManager.getInstance().startCore(this, jsonConfig, targetAddr, targetPort);
             if (!running) {
                 stopSelf();
             }
@@ -45,6 +48,7 @@ public class V2RayProxyService extends Service {
 
         } else if (ACTION_STOP.equals(action)) {
             V2CoreManager.getInstance().stopCore();
+            Hysteria2Manager.stop();
             stopForeground(true);
             stopSelf();
             return START_NOT_STICKY;
@@ -80,6 +84,7 @@ public class V2RayProxyService extends Service {
     @Override
     public void onDestroy() {
         V2CoreManager.getInstance().stopCore();
+            Hysteria2Manager.stop();
         super.onDestroy();
     }
 

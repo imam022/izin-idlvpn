@@ -31,6 +31,7 @@ import android.net.wifi.WifiManager;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.os.Handler;
 import android.os.PersistableBundle;
 import android.os.Vibrator;
@@ -2334,12 +2335,14 @@ public class MainActivity extends AppCompatActivity
                 status.setBackgroundResource(R.drawable.bg_power_ring_connected);
                 TextView tvPill = findViewById(R.id.tvStatusPill);
                 if (tvPill != null) { tvPill.setText("Connected"); tvPill.setTextColor(Color.parseColor("#00E5FF")); }
+                android.widget.Chronometer cm = findViewById(R.id.cmTimer); if (cm != null && cm.getTag() == null) { cm.setBase(android.os.SystemClock.elapsedRealtime()); cm.start(); cm.setTag("running"); }
               }
               if (level.equals(ConnectionStatus.LEVEL_NOTCONNECTED)) {
                 status.setText("START");
                 status.setBackgroundResource(R.drawable.bg_power_ring_idle);
                 TextView tvPillDisc = findViewById(R.id.tvStatusPill);
                 if (tvPillDisc != null) { tvPillDisc.setText("Disconnected"); tvPillDisc.setTextColor(Color.WHITE); }
+                android.widget.Chronometer cmStop = findViewById(R.id.cmTimer); if (cmStop != null) { cmStop.stop(); cmStop.setBase(android.os.SystemClock.elapsedRealtime()); cmStop.setTag(null); }
               }
               if (level.equals(ConnectionStatus.LEVEL_CONNECTING_SERVER_REPLIED)) {
                 status.setText(R.string.state_auth);
@@ -2357,6 +2360,7 @@ public class MainActivity extends AppCompatActivity
                 status.setBackgroundResource(R.drawable.bg_power_ring_idle);
                 TextView tvPillDisc = findViewById(R.id.tvStatusPill);
                 if (tvPillDisc != null) { tvPillDisc.setText("Disconnected"); tvPillDisc.setTextColor(Color.WHITE); }
+                android.widget.Chronometer cmStop = findViewById(R.id.cmTimer); if (cmStop != null) { cmStop.stop(); cmStop.setBase(android.os.SystemClock.elapsedRealtime()); cmStop.setTag(null); }
                 status.setTextColor(Color.parseColor("#FFFFFF"));
               }
             }
@@ -2365,12 +2369,14 @@ public class MainActivity extends AppCompatActivity
                 status.setBackgroundResource(R.drawable.bg_power_ring_idle);
                 TextView tvPillDisc = findViewById(R.id.tvStatusPill);
                 if (tvPillDisc != null) { tvPillDisc.setText("Disconnected"); tvPillDisc.setTextColor(Color.WHITE); }
+                android.widget.Chronometer cmStop = findViewById(R.id.cmTimer); if (cmStop != null) { cmStop.stop(); cmStop.setBase(android.os.SystemClock.elapsedRealtime()); cmStop.setTag(null); }
             }
             if (level.equals(ConnectionStatus.LEVEL_AUTH_FAILED)) {
               status.setText("START");
                 status.setBackgroundResource(R.drawable.bg_power_ring_idle);
                 TextView tvPillDisc = findViewById(R.id.tvStatusPill);
                 if (tvPillDisc != null) { tvPillDisc.setText("Disconnected"); tvPillDisc.setTextColor(Color.WHITE); }
+                android.widget.Chronometer cmStop = findViewById(R.id.cmTimer); if (cmStop != null) { cmStop.stop(); cmStop.setBase(android.os.SystemClock.elapsedRealtime()); cmStop.setTag(null); }
             }
           }
         });
